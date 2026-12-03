@@ -106,6 +106,21 @@
     .choice-back { transform: rotateY(180deg); color: var(--gold); font-size: 14px; line-height: 1.5; font-style: italic; background: linear-gradient(145deg, #f3ca8313, #f5a7a108); }
     .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
     .question-mark { color: var(--rose); font-size: 48px; line-height: 1; margin: -3px 0 13px; }
+    .memory-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; max-width: 720px; margin: 23px auto 15px; }
+    .memory-card { min-height: 142px; padding: 18px 14px; border: 1px solid #ffffff28; border-radius: 18px; background: #ffffff08; color: var(--cream); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; font: inherit; cursor: pointer; transition: transform .25s, border-color .25s, background .25s; }
+    .memory-card:hover, .memory-card.opened { transform: translateY(-3px); border-color: #f3ca8380; background: #f3ca8312; }
+    .memory-card:focus-visible, .letter-open:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }
+    .memory-icon { color: var(--rose); font-size: 30px; line-height: 1; }
+    .memory-card small { color: var(--muted); font: 12px/1.5 ui-sans-serif, system-ui, sans-serif; }
+    .memory-reveal { max-width: 520px; min-height: 50px; margin: 0 auto 15px; color: var(--gold); font-size: 17px; line-height: 1.7; opacity: 0; transition: opacity .3s; }
+    .memory-reveal.show { opacity: 1; }
+    .letter-open { display: grid; place-items: center; gap: 9px; width: min(100%, 300px); min-height: 126px; margin: 20px auto; padding: 18px; border: 1px solid #f3ca8355; border-radius: 18px; background: linear-gradient(145deg, #ffffff0c, #f3ca8310); color: var(--cream); font: inherit; cursor: pointer; transition: transform .25s, border-color .25s; }
+    .letter-open:hover { transform: translateY(-3px); border-color: var(--gold); }
+    .letter-icon { color: var(--rose); font-size: 34px; line-height: 1; }
+    .letter-content { max-width: 560px; margin: 20px auto 24px; padding: 22px 24px; border: 1px solid #ffffff20; border-radius: 18px; background: #ffffff08; color: #efe9d7; text-align: left; font-size: 16px; line-height: 1.8; }
+    .letter-content[hidden] { display: none; }
+    .letter-content p { margin: 0 0 14px; }
+    .letter-content p:last-child { margin-bottom: 0; }
     .answer-area { position: relative; display: flex; align-items: center; justify-content: center; gap: 13px; min-height: 74px; margin-top: 23px; }
     .answer-area .button { min-width: 118px; }
     #no-button { position: relative; transition: left .25s ease, top .25s ease, transform .2s; }
@@ -123,6 +138,10 @@
     .footer { margin-top: 24px; text-align: center; color: #d5e2d566; font: 10px ui-sans-serif, system-ui, sans-serif; letter-spacing: .14em; text-transform: uppercase; }
     @media (max-width: 560px) {
       .shell { width: min(100% - 28px, 920px); padding-top: 20px; }
+      .memory-grid { grid-template-columns: 1fr; gap: 9px; margin: 18px auto 12px; }
+      .memory-card { min-height: 88px; flex-direction: row; justify-content: flex-start; text-align: left; padding: 14px 18px; }
+      .memory-icon { min-width: 36px; text-align: center; }
+      .letter-content { padding: 18px; font-size: 15px; }
       .topline { font-size: 9px; }
       .level-chip { padding: 8px 10px; }
       .progress { margin: 15px 0 12px; }
@@ -160,8 +179,10 @@
     <nav class="journey-steps" aria-label="Garden journey">
       <span class="journey-step" data-step="1"><span class="step-dot">1</span><small>Bloom</small></span>
       <span class="journey-step" data-step="2"><span class="step-dot">2</span><small>Choose</small></span>
-      <span class="journey-step" data-step="3"><span class="step-dot">3</span><small>Ask</small></span>
-      <span class="journey-step" data-step="4"><span class="step-dot">4</span><small>Surprise</small></span>
+      <span class="journey-step" data-step="3"><span class="step-dot">3</span><small>Memories</small></span>
+      <span class="journey-step" data-step="4"><span class="step-dot">4</span><small>Ask</small></span>
+      <span class="journey-step" data-step="5"><span class="step-dot">5</span><small>Letter</small></span>
+      <span class="journey-step" data-step="6"><span class="step-dot">6</span><small>Ending</small></span>
     </nav>
     <main>
       <section class="screen active" data-level="0" aria-labelledby="welcome-title">
@@ -207,9 +228,25 @@
         </div>
       </section>
 
-      <section class="screen" data-level="3" aria-labelledby="question-title">
+      <section class="screen" data-level="3" aria-labelledby="memory-title">
         <div class="panel">
-          <p class="eyebrow">Level three · a very important question</p>
+          <p class="eyebrow">Level three · little things I cherish</p>
+          <h2 id="memory-title">A little memory garden</h2>
+          <p class="panel-copy">Open each flower for a thought about us—and all the moments still to come.</p>
+          <div class="memory-grid">
+            <button class="memory-card" data-memory="0" aria-label="Open memory flower one" aria-pressed="false"><span class="memory-icon" aria-hidden="true">✿</span><small>The little moments</small></button>
+            <button class="memory-card" data-memory="1" aria-label="Open memory flower two" aria-pressed="false"><span class="memory-icon" aria-hidden="true">❀</span><small>Your laughter</small></button>
+            <button class="memory-card" data-memory="2" aria-label="Open memory flower three" aria-pressed="false"><span class="memory-icon" aria-hidden="true">✿</span><small>Memories ahead</small></button>
+          </div>
+          <p class="memory-reveal" id="memory-message" aria-live="polite"></p>
+          <p class="tiny-note" id="memory-count">0 of 3 flowers opened</p>
+          <button class="button gold" id="memory-next" hidden>One more thing <span aria-hidden="true">→</span></button>
+        </div>
+      </section>
+
+      <section class="screen" data-level="4" aria-labelledby="question-title">
+        <div class="panel">
+          <p class="eyebrow">Level four · a very important question</p>
           <div class="question-mark" aria-hidden="true">♡</div>
           <h2 id="question-title">Do you love me?</h2>
           <p class="panel-copy">Choose wisely… one of these buttons is a little shy.</p>
@@ -221,7 +258,26 @@
         </div>
       </section>
 
-      <section class="screen" data-level="4" aria-labelledby="final-title">
+      <section class="screen" data-level="5" aria-labelledby="letter-title">
+        <div class="panel">
+          <p class="eyebrow">Level five · a little note from my heart</p>
+          <h2 id="letter-title">A letter for you</h2>
+          <p class="panel-copy">There’s something I want you to keep close.</p>
+          <button class="letter-open" id="open-letter" aria-controls="letter-content">
+            <span class="letter-icon" aria-hidden="true">♡</span>
+            <span>Open your letter</span>
+          </button>
+          <div class="letter-content" id="letter-content" hidden>
+            <p>Dear you,</p>
+            <p>I made this little garden to remind you how much you mean to me. I treasure the person you are, the warmth you bring, and the quiet ways you make life feel brighter.</p>
+            <p>I hope you always feel loved, seen, and cherished. And I can’t wait for all the beautiful memories still waiting for us.</p>
+            <p>Always, with love ♡</p>
+          </div>
+          <button class="button gold" id="letter-next" hidden>Keep this close <span aria-hidden="true">→</span></button>
+        </div>
+      </section>
+
+      <section class="screen" data-level="6" aria-labelledby="final-title">
         <div class="panel">
           <svg class="final-flower" viewBox="0 0 120 140" fill="none" aria-hidden="true"><path d="M60 130c1-27-3-44-2-62" stroke="#9ec29a" stroke-width="3" stroke-linecap="round"/><path d="M58 94c-15-17-27-11-28-10 4 17 15 22 29 15M60 107c13-16 26-12 28-10-3 15-15 21-28 16" fill="#6f9a78" stroke="#a8c49a"/><g fill="#f5a7a1"><ellipse cx="60" cy="38" rx="12" ry="24"/><ellipse cx="60" cy="38" rx="12" ry="24" transform="rotate(60 60 38)"/><ellipse cx="60" cy="38" rx="12" ry="24" transform="rotate(120 60 38)"/></g><circle cx="60" cy="38" r="9" fill="#f3ca83"/></svg>
           <p class="eyebrow">Level four · the garden is yours</p>
@@ -241,7 +297,7 @@
   <script>
     (() => {
       const screens = [...document.querySelectorAll('.screen')];
-      const labels = ['A garden awaits', 'Level one of four', 'Level two of four', 'Level three of four', 'All yours'];
+      const labels = ['A garden awaits', 'Level one of six', 'Level two of six', 'Level three of six', 'Level four of six', 'Level five of six', 'All yours'];
       const progress = document.getElementById('progress-fill');
       const levelLabel = document.getElementById('level-label');
       const journeySteps = [...document.querySelectorAll('.journey-step')];
@@ -305,6 +361,29 @@
       }));
       document.getElementById('choice-next').addEventListener('click', () => go(3));
 
+      const memoryThoughts = [
+        'The little moments with you often become the ones I cherish most.',
+        'Your laughter has a way of making everything feel lighter.',
+        'I can’t wait for all the memories still waiting for us.'
+      ];
+      const openedMemories = new Set();
+      document.querySelectorAll('[data-memory]').forEach(button => button.addEventListener('click', () => {
+        const i = Number(button.dataset.memory);
+        if (openedMemories.has(i)) return;
+        openedMemories.add(i);
+        button.classList.add('opened');
+        button.setAttribute('aria-pressed', 'true');
+        const message = document.getElementById('memory-message');
+        message.textContent = memoryThoughts[i];
+        message.classList.add('show');
+        document.getElementById('memory-count').textContent = `${openedMemories.size} of 3 flowers opened`;
+        if (openedMemories.size === 3) {
+          document.getElementById('memory-count').textContent = 'A garden full of lovely thoughts';
+          document.getElementById('memory-next').hidden = false;
+        }
+      }));
+      document.getElementById('memory-next').addEventListener('click', () => go(4));
+
       const noButton = document.getElementById('no-button');
       const answerArea = document.getElementById('answer-area');
       const noNote = document.getElementById('no-note');
@@ -330,9 +409,15 @@
         noNote.textContent = 'That was close! The garden is rooting for Yes.';
       });
       document.getElementById('yes-button').addEventListener('click', () => {
-        go(4);
+        go(5);
         showerPetals();
       });
+      document.getElementById('open-letter').addEventListener('click', () => {
+        document.getElementById('letter-content').hidden = false;
+        document.getElementById('open-letter').hidden = true;
+        document.getElementById('letter-next').hidden = false;
+      });
+      document.getElementById('letter-next').addEventListener('click', () => go(6));
       function showerPetals() {
         const symbols = ['✿', '❀', '·', '♡'];
         for (let i = 0; i < 34; i++) {
@@ -359,6 +444,18 @@
         document.getElementById('choice-message').classList.remove('show');
         document.getElementById('choice-message').textContent = '';
         document.getElementById('choice-next').hidden = true;
+        openedMemories.clear();
+        document.querySelectorAll('[data-memory]').forEach(button => {
+          button.classList.remove('opened');
+          button.setAttribute('aria-pressed', 'false');
+        });
+        document.getElementById('memory-message').classList.remove('show');
+        document.getElementById('memory-message').textContent = '';
+        document.getElementById('memory-count').textContent = '0 of 3 flowers opened';
+        document.getElementById('memory-next').hidden = true;
+        document.getElementById('letter-content').hidden = true;
+        document.getElementById('open-letter').hidden = false;
+        document.getElementById('letter-next').hidden = true;
         noTries = 0;
         noButton.textContent = 'No';
         noButton.style.position = 'relative';
